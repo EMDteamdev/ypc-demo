@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="img/logo-ypc.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/BigShouldersDisplay-latin-1.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Y.P.C. Contracteur Forestier inc.","alternateName":["Groupe YPC","Transport Y.P.C"],"foundingDate":"1980","telephone":"+1-418-228-4455","email":"dispatch@ypctransport.com","url":"http://www.ypcforest.com/","address":{"@type":"PostalAddress","streetAddress":"12000, 76e Avenue","addressLocality":"Saint-Georges","addressRegion":"QC","postalCode":"G5Y 5B9","addressCountry":"CA"},"areaServed":["Québec","Ontario"],"description":"Transport général, transport de bois et mécanique de véhicules lourds."}
 </script>
@@ -100,13 +100,13 @@
   <div class="conteneur">
     <div class="entete-section rev">
       <h2>Qu'est-ce qu'on <em>déplace pour vous?</em></h2>
-      <p>Du voyage de bois à la machinerie sur fardier, en chargement complet ou partiel.</p>
+      <p>Du voyage de bois à la machinerie sur fardier, en chargement complet ou partiel. Choisissez pour en savoir plus.</p>
     </div>
     <div class="grille-v">
-      <div class="carte-v rev"><img src="img/general-plateforme.jpg" alt="Camion et plateforme bâchée au coucher du soleil" loading="lazy"><div class="bas"><h3>Marchandise générale</h3></div></div>
-      <div class="carte-v rev" style="--d:.08s"><img src="img/bois-rouge.jpg" alt="Camion rouge chargé de billes de bois" loading="lazy"><div class="bas"><h3>Bois en longueur</h3></div></div>
-      <div class="carte-v rev" style="--d:.16s"><img src="img/coupe-tete.jpg" alt="Abatteuse jaune transportée sur un fardier" loading="lazy"><div class="bas"><h3>Machinerie et surdimensionné</h3></div></div>
-      <div class="carte-v rev" style="--d:.24s"><img src="img/general-benne.jpg" alt="Kenworth noir avec un train de remorques à benne" loading="lazy"><div class="bas"><h3>Vrac</h3></div></div>
+      <div class="carte-v rev"><img src="img/general-plateforme.jpg" alt="Camion et plateforme bâchée au coucher du soleil" loading="lazy"><div class="bas"><h3>Marchandise générale</h3><button type="button" class="plus" data-fiche="marchandise" aria-haspopup="dialog" aria-label="En savoir plus : Marchandise générale">En savoir plus <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="carte-v rev" style="--d:.08s"><img src="img/bois-rouge.jpg" alt="Camion rouge chargé de billes de bois" loading="lazy"><div class="bas"><h3>Bois en longueur</h3><button type="button" class="plus" data-fiche="bois" aria-haspopup="dialog" aria-label="En savoir plus : Bois en longueur">En savoir plus <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="carte-v rev" style="--d:.16s"><img src="img/coupe-tete.jpg" alt="Abatteuse jaune transportée sur un fardier" loading="lazy"><div class="bas"><h3>Machinerie et surdimensionné</h3><button type="button" class="plus" data-fiche="machinerie" aria-haspopup="dialog" aria-label="En savoir plus : Machinerie et surdimensionné">En savoir plus <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      <div class="carte-v rev" style="--d:.24s"><img src="img/general-benne.jpg" alt="Kenworth noir avec un train de remorques à benne" loading="lazy"><div class="bas"><h3>Vrac</h3><button type="button" class="plus" data-fiche="vrac" aria-haspopup="dialog" aria-label="En savoir plus : Vrac">En savoir plus <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     </div>
     <p class="aussi rev">Plates-formes, plateaux surbaissés, fourgons et remorques forestières.</p>
   </div>
@@ -240,12 +240,77 @@
   </div>
 </footer>
 
+<dialog class="fiche-t" id="fiche-marchandise" aria-labelledby="titre-marchandise">
+  <button type="button" class="menu-btn fermer-fiche" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="defile">
+    <img src="img/general-plateforme.jpg" alt="Camion et plateforme bâchée au coucher du soleil" loading="lazy">
+    <div class="contenu">
+      <h2 id="titre-marchandise" tabindex="-1" autofocus>Marchandise générale</h2>
+      <p>Votre marchandise part en chargement complet ou partiel, selon ce que vous avez à envoyer.</p>
+      <ul class="liste"><li>Chargement complet ou partiel</li><li>Fourgon pour ce qui doit voyager à l’abri</li><li>Plateforme pour ce qui se charge par le côté ou par le dessus</li></ul>
+      <p class="aide">Pour vous répondre vite : le départ, la destination, le poids et les dimensions.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-or" href="tel:+14182284455"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>418 228-4455</a>
+    <a class="btn btn-ligne" href="mailto:dispatch@ypctransport.com?subject=Transport%20%3A%20Marchandise%20g%C3%A9n%C3%A9rale">Écrire <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</dialog>
+<dialog class="fiche-t" id="fiche-bois" aria-labelledby="titre-bois">
+  <button type="button" class="menu-btn fermer-fiche" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="defile">
+    <img src="img/bois-charge.jpg" alt="Camion YPC chargé de bois en longueur dans une cour à bois" loading="lazy">
+    <div class="contenu">
+      <h2 id="titre-bois" tabindex="-1" autofocus>Bois en longueur</h2>
+      <p>C’est le métier d’origine de la maison : aller chercher le bois et le rendre à l’usine.</p>
+      <ul class="liste"><li>Billes et bois en longueur</li><li>Remorques forestières</li><li>Du chemin forestier à la cour à bois</li></ul>
+      <p class="aide">Pour vous répondre vite : l’endroit où se trouve le bois, l’usine de destination et le volume.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-or" href="tel:+14182284455"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>418 228-4455</a>
+    <a class="btn btn-ligne" href="mailto:dispatch@ypctransport.com?subject=Transport%20%3A%20Bois%20en%20longueur">Écrire <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</dialog>
+<dialog class="fiche-t" id="fiche-machinerie" aria-labelledby="titre-machinerie">
+  <button type="button" class="menu-btn fermer-fiche" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="defile">
+    <img src="img/general-fardier.jpg" alt="Camion YPC et fardier transportant une pelle mécanique" loading="lazy">
+    <div class="contenu">
+      <h2 id="titre-machinerie" tabindex="-1" autofocus>Machinerie et surdimensionné</h2>
+      <p>Pelle mécanique, abatteuse ou pièce hors normes : l’équipement voyage sur un plateau surbaissé.</p>
+      <ul class="liste"><li>Machinerie forestière et de chantier</li><li>Chargements surdimensionnés</li><li>Plateaux surbaissés et fardiers</li></ul>
+      <p class="aide">Pour vous répondre vite : le modèle de la machine, son poids, ses dimensions et le trajet.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-or" href="tel:+14182284455"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>418 228-4455</a>
+    <a class="btn btn-ligne" href="mailto:dispatch@ypctransport.com?subject=Transport%20%3A%20Machinerie%20et%20surdimensionn%C3%A9">Écrire <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</dialog>
+<dialog class="fiche-t" id="fiche-vrac" aria-labelledby="titre-vrac">
+  <button type="button" class="menu-btn fermer-fiche" aria-label="Fermer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="defile">
+    <img src="img/general-benne.jpg" alt="Kenworth noir avec un train de remorques à benne" loading="lazy">
+    <div class="contenu">
+      <h2 id="titre-vrac" tabindex="-1" autofocus>Vrac</h2>
+      <p>Ce qui se charge à la pelle et se vide sur place voyage en remorque à benne.</p>
+      <ul class="liste"><li>Matières en vrac</li><li>Remorques à benne</li><li>Un seul voyage ou plusieurs</li></ul>
+      <p class="aide">Pour vous répondre vite : la matière, la quantité, le lieu de chargement et la destination.</p>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-or" href="tel:+14182284455"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>418 228-4455</a>
+    <a class="btn btn-ligne" href="mailto:dispatch@ypctransport.com?subject=Transport%20%3A%20Vrac">Écrire <svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</dialog>
+
 <div class="dock" id="dock">
   <a class="btn btn-ligne" href="tel:+14182284455"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>Appeler</a>
   <a class="btn btn-or" href="#joindre">Nous joindre</a>
 </div>
 
 <link rel="stylesheet" href="vendor/leaflet.css">
-<script src="js/site.js?v=4" defer></script>
+<script src="js/site.js?v=5" defer></script>
 </body>
 </html>

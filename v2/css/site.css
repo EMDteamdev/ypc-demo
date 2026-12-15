@@ -289,3 +289,33 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .joindre .aussi{line-height:1.9}
 .joindre .aussi a{display:inline-block;padding:4px 0}
 .fiche .route a{display:inline-block;padding:5px 0;color:var(--creme)}
+
+/* Fiches de transport */
+.carte-v .bas{flex-direction:column;align-items:flex-start;gap:4px}
+.plus{border:0;background:none;padding:0;min-height:40px;display:inline-flex;align-items:center;gap:7px;color:var(--or-clair);font:700 .95rem/1 var(--texte);cursor:pointer;white-space:nowrap}
+.plus::before{content:"";position:absolute;inset:0;border-radius:16px}
+.carte-v:has(.plus){cursor:pointer}
+.plus svg{width:17px;height:17px;transition:transform .2s}
+.plus:focus-visible{outline:0}.plus:focus-visible::before{outline:3px solid var(--or-clair);outline-offset:-3px}
+@media (hover:hover){.carte-v:hover .plus svg{transform:translateX(4px)}}
+.carte-v .bas{position:absolute;inset:auto 0 0 0}
+.carte-v:has(.plus) .bas{position:static;margin-top:auto}
+.carte-v:has(.plus){display:flex;flex-direction:column;justify-content:flex-end}
+html.fige{overflow:hidden}
+.fiche-t{border:0;padding:0;margin:auto;width:min(100% - 32px,620px);max-width:none;max-height:min(88vh,820px);background:var(--charbon);color:var(--creme);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--ligne),0 50px 100px rgba(0,0,0,.7)}
+.fiche-t[open]{display:flex;flex-direction:column;animation:fondu .35s ease}
+.fiche-t::backdrop{background:rgba(8,7,6,.82)}
+.fiche-t .defile{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.fiche-t img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.fiche-t h2:focus{outline:0}
+@media (min-width:700px){.fiche-t img{aspect-ratio:2.1/1}}
+.fiche-t .contenu{padding:24px 26px 22px}
+.fiche-t h2{font-size:clamp(2.2rem,8vw,3rem)}
+.fiche-t .contenu p{margin-top:12px;color:#ddd6c9}
+.fiche-t .liste{margin-top:16px}
+.fiche-t .liste li{padding-block:11px}.fiche-t .liste li::before{top:18px}
+.fiche-t .contenu .aide{color:var(--gris);font-size:.96rem;padding-top:14px;border-top:1px solid var(--ligne)}
+.fiche-t .cta{flex:none;display:grid;grid-template-columns:1.35fr 1fr;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--ligne);background:var(--charbon-2)}
+.fiche-t .cta .btn{padding:0 12px}
+.fermer-fiche,.fiche-t .fermer-fiche{display:grid;position:absolute;top:12px;right:12px;z-index:2;background:rgba(15,14,13,.82)}
+@media (max-width:699px){.fiche-t{width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:90svh}}

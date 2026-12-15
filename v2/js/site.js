@@ -98,5 +98,21 @@
     voir.observe(carte);
   }
 
+  /* Fiches de transport : le bouton Précédent du téléphone ferme la fiche */
+  let fiche = null, source = null, hauteur = 0;
+  const replace = () => scrollTo({ top: hauteur, behavior: 'instant' });
+  const ferme = () => { if (!fiche) return; fiche.close(); fiche = null; document.documentElement.classList.remove('fige'); if (source) source.focus({ preventScroll: true }); replace(); requestAnimationFrame(replace); setTimeout(() => { replace(); history.scrollRestoration = 'auto'; }, 60); };
+  $$('[data-fiche]').forEach(b => b.addEventListener('click', () => {
+    source = b; hauteur = scrollY; history.scrollRestoration = 'manual'; fiche = $('#fiche-' + b.dataset.fiche);
+    fiche.showModal(); $('.defile', fiche).scrollTop = 0;
+    document.documentElement.classList.add('fige');
+    history.pushState({ fiche: 1 }, '');
+  }));
+  addEventListener('popstate', ferme);
+  $$('.fiche-t').forEach(d => {
+    d.addEventListener('cancel', e => { e.preventDefault(); history.back(); });
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.fermer-fiche')) history.back(); });
+  });
+
   surDefile();
 })();
